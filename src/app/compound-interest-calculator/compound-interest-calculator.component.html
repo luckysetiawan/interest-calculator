@@ -21,8 +21,10 @@
     <button mat-stroked-button (click)="calculateCompoundInterest()" class="accent">Calculate</button>
   </form>
 
-  <div *ngIf="futureValue !== 0 && compoundInterest !== 0">
-    <p>Future Value: {{ futureValue | currency:"Rp " }}.</p>
-    <p>Compound Interest: {{ compoundInterest | currency:"Rp " }}.</p>
-  </div>
+  @if (futureValue !== 0 && compoundInterest !== 0) {
+    <div>
+      <p>Future Value: {{ futureValue | currency:"Rp " }}.</p>
+      <p>Compound Interest: {{ compoundInterest | currency:"Rp " }}.</p>
+    </div>
+  }
 </div>

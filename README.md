@@ -4,24 +4,25 @@ Interest Calculator is a tool that can help you calculate your interest.
 
 ## Setup
 
-Install dependencies
+Use Node.js 22.22.3+, 24.15+, or 26.x and enable Yarn through Corepack.
 
 ```bash
-npm install
+corepack enable
+yarn install --immutable
 ```
 
 ## Run Development Server
 
 Start a development server
 ```bash
-ng serve
+yarn start
 ```
 
 ## Create Production-ready App
 
-To create a production version of your app:
+Build the production app.
 ```bash
-ng build
+yarn build
 ```
 
 ## Deploy to GitHub Pages

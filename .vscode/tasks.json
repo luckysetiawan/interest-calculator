@@ -3,8 +3,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "type": "npm",
-      "script": "start",
+      "label": "yarn: start",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["yarn", "start"],
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
@@ -15,28 +17,18 @@
             "regexp": "(.*?)"
           },
           "endsPattern": {
-            "regexp": "bundle generation complete"
+            "regexp": "Application bundle generation complete"
           }
         }
       }
     },
     {
-      "type": "npm",
-      "script": "test",
-      "isBackground": true,
-      "problemMatcher": {
-        "owner": "typescript",
-        "pattern": "$tsc",
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
-        }
-      }
+      "label": "yarn: test",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["yarn", "test", "--watch=false"],
+      "group": "test",
+      "problemMatcher": "$tsc"
     }
   ]
 }

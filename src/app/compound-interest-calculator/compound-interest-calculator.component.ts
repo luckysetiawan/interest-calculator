@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-compound-interest-calculator',
   standalone: true,
-  imports: [ CommonModule, FormsModule, MatInputModule, MatButtonModule ],
+  imports: [ CurrencyPipe, FormsModule, MatInputModule, MatButtonModule ],
   templateUrl: './compound-interest-calculator.component.html',
   styleUrl: './compound-interest-calculator.component.css'
 })
