@@ -1,30 +1,33 @@
 # Interest Calculator
 
-Interest Calculator is a tool that can help you calculate your interest.
+Open [index.html](index.html) in a browser to calculate compound interest in Indonesian rupiah. Keep the `css/` and `js/` folders next to it. The calculator works offline without installation or a build step.
 
-## Setup
+Enter the initial investment and monthly contribution directly in rupiah. The amounts show thousands separators when you finish editing. You can type the investment length and annual interest rate or adjust them with their sliders. The balance and comparison table update as you edit.
 
-Use Node.js 22.22.3+, 24.15+, or 26.x and enable Yarn through Corepack.
+Reset restores the example of Rp 10,000,000 to start, Rp 1,000,000 per month, 12 months and a 6% annual rate. It also clears any custom dates.
 
-```bash
-corepack enable
-yarn install --immutable
-```
+Press anywhere on a ruler and drag left to decrease or right to increase. The first 24 pixels are neutral. Hold beyond that distance to keep adjusting, and pull farther to go faster. Return to the neutral area or release to stop. An empty field starts from its example value.
 
-## Run Development Server
+Arrow keys adjust a focused ruler by one month or 0.1 percentage points.
 
-Start a development server
-```bash
-yarn start
-```
+The footer links to [Lucky Setiawan](https://luckysetiawan.github.io/) and back to the calculator.
 
-## Create Production-ready App
+## Project structure
 
-Build the production app.
-```bash
-yarn build
-```
+- [index.html](index.html) contains the calculator form, results, About section and icons.
+- [css/styles.css](css/styles.css) defines the layout, color themes and motion.
+- [js/calculator.js](js/calculator.js) handles the interest calculations and date validation.
+- [js/sliders.js](js/sliders.js) handles the adjustment rulers and draggable timing selector.
+- [js/app.js](js/app.js) manages form controls, contribution dates and result display.
 
-## Deploy to GitHub Pages
+## Contribution timing
 
-To deploy to GitHub Pages follow the procedure [here](/docs/DEPLOY.md).
+Tap or drag the timing selector, or use the arrow keys. The annual rate is divided by 12 and interest compounds monthly. Each month has one contribution.
+
+- **Beginning of month** deposits earn a full month of interest. This is the default.
+- **End of month** deposits start earning interest the following month.
+- **Specific dates** default to the 25th of each month. You can change the recurring day or override individual dates. Interest accrues from the deposit day through month-end, inclusive. If the day doesn't exist, the last day of that month is used.
+
+## Hosting
+
+Upload `index.html` and both folders (`css/` and `js/`) to the same directory on a static web server, or publish the repository root on GitHub Pages.
