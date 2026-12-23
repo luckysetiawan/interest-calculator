@@ -374,12 +374,16 @@ details[open] summary::after { transform: rotate(225deg); }
 .example table { margin-top: 1.5rem; }
 .example th, .example td { padding-block: .95rem; }
 footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 7rem; color: var(--muted); font-size: .91rem; }
-.signature { color: var(--ink); text-transform: uppercase; font-weight: 700; letter-spacing: -.045em; }
+.signature img { width: clamp(5.5rem, 24vw, 7rem); height: auto; }
+
+@media (prefers-color-scheme: light) {
+  .signature img { filter: brightness(.13); }
+}
 
 @media (hover: hover) {
   .parameter label:hover .number:not(:focus-within) { box-shadow: 0 1px var(--quiet); }
   a:hover, button:hover, .choices label:hover span { color: var(--ink); }
-  .signature:hover { color: var(--accent); }
+  .signature:hover { opacity: .75; }
   .adjuster:hover .ruler { opacity: 1; }
   .adjuster:hover .track:not(.held) .thumb { --tint: color-mix(in srgb, var(--handle), var(--ink) 7%); }
 }
@@ -445,6 +449,7 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   a, button, summary::after, .choices label span { transition: color .18s, background-color .18s, transform .2s; }
+  .signature { transition: opacity .18s; }
   .adjuster, .choices { --settle: .3s cubic-bezier(.22, 1.18, .36, 1); }
   .track { --scroll: calc(var(--tick-offset, 0) * var(--spacing)); }
   .ruler { transition: opacity .16s; }
