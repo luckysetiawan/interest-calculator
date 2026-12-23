@@ -1,6 +1,6 @@
 # Interest Calculator
 
-Open [index.html](index.html) in a browser to calculate compound interest in Indonesian rupiah. Keep the `assets/`, `css/` and `js/` folders next to it. The calculator works offline without installation or a build step.
+Open [index.html](index.html) in a browser to calculate compound interest in Indonesian rupiah. Keep the `css/` and `js/` folders next to it. The calculator works offline without installation or a build step.
 
 Enter the initial investment and monthly contribution directly in rupiah. The amounts show thousands separators when you finish editing. You can type the investment length and annual interest rate or adjust them with their sliders. The balance and comparison table update as you edit.
 
@@ -10,13 +10,12 @@ Press anywhere on a ruler and drag left to decrease or right to increase. The fi
 
 Arrow keys adjust a focused ruler by one month or 0.1 percentage points.
 
-The footer links to [Lucky Setiawan](https://luckysetiawan.github.io/) and back to the calculator.
+Help opens the About section. The byline and footer link to [Lucky Setiawan’s portfolio](https://luckysetiawan.github.io/).
 
 ## Project structure
 
 - [index.html](index.html) contains the calculator form, results, About section and icons.
-- [assets/intro-name-mobile.svg](assets/intro-name-mobile.svg) is the footer's home link logo on mobile and desktop.
-- [css/styles.css](css/styles.css) defines the layout, color themes and motion.
+- [css/styles.css](css/styles.css) defines the responsive layout, Deep Pine palette and motion.
 - [js/calculator.js](js/calculator.js) handles the interest calculations and date validation.
 - [js/sliders.js](js/sliders.js) handles the adjustment rulers and draggable timing selector.
 - [js/app.js](js/app.js) manages form controls, contribution dates and result display.
@@ -31,4 +30,4 @@ Tap or drag the timing selector, or use the arrow keys. The annual rate is divid
 
 ## Hosting
 
-Upload `index.html` and the `assets/`, `css/` and `js/` folders to the same directory on a static web server, or publish the repository root on GitHub Pages.
+Upload `index.html` and the `css/` and `js/` folders to the same directory on a static web server, or publish the repository root on GitHub Pages.

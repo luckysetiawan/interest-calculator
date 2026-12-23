@@ -44,7 +44,7 @@ const syncParameters = Array.from(form.querySelectorAll('.parameter'), parameter
       ? raw.replace(/^\d+/, digits => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ','))
       : raw;
     const text = grouped || '—';
-    display.textContent = text;
+    setText(display, text);
     const digits = unit === 'Rp' ? Math.max(10, text.length) : text.length;
     parameter.style.setProperty('--digits', digits);
     if (slider) slider.setAttribute('aria-valuetext', raw ? text + ' ' + unit : 'Not set');
@@ -104,7 +104,14 @@ addDate.addEventListener('click', () => {
 });
 
 function setText(element, text) {
-  if (element.textContent !== text) element.textContent = text;
+  if (element.textContent === text) return;
+  // Let large amounts wrap between thousands groups without changing the copied value.
+  if (text.length > 12 && text.includes(',')) {
+    const [first, ...groups] = text.split(',');
+    element.replaceChildren(first, ...groups.flatMap(group => [',', document.createElement('wbr'), group]));
+  } else {
+    element.textContent = text;
+  }
 }
 
 function showError(element, message) {
