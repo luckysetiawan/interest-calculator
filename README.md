@@ -10,11 +10,11 @@ Press anywhere on a ruler and drag left to decrease or right to increase. The fi
 
 Arrow keys adjust a focused ruler by one month or 0.1 percentage points.
 
-Help opens the About section. The byline and footer link to [Lucky Setiawan’s portfolio](https://luckysetiawan.github.io/).
+Help opens a dialog with instructions, calculation details and a deposit timing example. Close it with the × button, Got it, Escape or a click outside the dialog. The byline links to [Lucky Setiawan’s portfolio](https://luckysetiawan.github.io/).
 
 ## Project structure
 
-- [index.html](index.html) contains the calculator form, results, About section and icons.
+- [index.html](index.html) contains the calculator form, results, Help dialog and icons.
 - [css/styles.css](css/styles.css) defines the responsive layout, Deep Pine palette and motion.
 - [js/calculator.js](js/calculator.js) handles the interest calculations and date validation.
 - [js/sliders.js](js/sliders.js) handles the adjustment rulers and draggable timing selector.

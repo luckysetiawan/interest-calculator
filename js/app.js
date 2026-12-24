@@ -31,11 +31,27 @@ const today = new Date();
 startMonth.defaultValue = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
 if (startMonth.type === 'text') document.querySelector('#month-format').hidden = false;
 
+const helpButton = document.querySelector('#help');
+const helpDialog = document.querySelector('#help-dialog');
+helpButton.addEventListener('click', () => {
+  helpDialog.showModal();
+  helpDialog.scrollTop = 0;
+});
+helpDialog.addEventListener('close', () => helpButton.focus({ preventScroll: true }));
+
+// The form fills the dialog, so only the backdrop targets the dialog itself.
+if (!('closedBy' in helpDialog)) {
+  helpDialog.addEventListener('click', event => {
+    if (event.target === helpDialog) helpDialog.close();
+  });
+}
+
 // One source of truth for each number. The display adds grouping only while at rest.
 const syncParameters = Array.from(form.querySelectorAll('.parameter'), parameter => {
   const input = parameter.querySelector('input[type=number]');
   const display = input.nextElementSibling;
   const slider = parameter.querySelector('input[type=range]');
+  const syncSlider = slider && setupSlider(input, slider);
   const unit = parameter.querySelector('.unit').textContent;
 
   function sync() {
@@ -47,12 +63,21 @@ const syncParameters = Array.from(form.querySelectorAll('.parameter'), parameter
     setText(display, text);
     const digits = unit === 'Rp' ? Math.max(10, text.length) : text.length;
     parameter.style.setProperty('--digits', digits);
-    if (slider) slider.setAttribute('aria-valuetext', raw ? text + ' ' + unit : 'Not set');
+    if (syncSlider) {
+      const spokenUnit = unit === '%' ? 'percent' : input.valueAsNumber === 1 ? 'month' : 'months';
+      syncSlider(raw ? text + ' ' + spokenUnit : 'Not set');
+    }
   }
 
-  if (slider) setupSlider(input, slider);
   input.addEventListener('input', sync);
-  input.addEventListener('focus', () => input.select());
+  input.addEventListener('focus', () => {
+    const value = input.value;
+    input.select();
+    // WebKit can place the caret after focus. Leave subsequent taps and edits alone.
+    requestAnimationFrame(() => {
+      if (document.activeElement === input && input.value === value) input.select();
+    });
+  });
   return sync;
 });
 setupTimingSlider(form.querySelector('.choices'));

@@ -32,13 +32,16 @@ function setupSlider(field, slider) {
   let offset = 0;
   let drag = null;
 
-  function adjust(steps) {
+  function startingValue() {
     const value = field.valueAsNumber;
-    const start = value >= 0 ? value : Number(field.defaultValue);
-    const sum = Math.max(0, start + steps * increment);
+    return value >= 0 ? value : Number(field.defaultValue);
+  }
+
+  function adjust(steps) {
+    const sum = Math.max(0, startingValue() + steps * increment);
     // Preserve manually entered fractions while avoiding accumulated decimal noise.
     const next = field.step === '1' ? Math.round(sum) : Number(sum.toPrecision(15));
-    if (next === value) return;
+    if (next === field.valueAsNumber) return;
     field.value = next;
     field.dispatchEvent(new Event('input', { bubbles: true }));
   }
@@ -72,13 +75,16 @@ function setupSlider(field, slider) {
   }
 
   control.addEventListener('pointerdown', event => {
-    if (drag || event.button !== 0) return;
-    event.preventDefault();
+    if (drag || !event.isPrimary || event.button !== 0) return;
+    const touch = event.pointerType === 'touch';
+    if (!touch) event.preventDefault();
     slider.focus({ preventScroll: true, focusVisible: false });
     control.setPointerCapture(event.pointerId);
     drag = {
       id: event.pointerId,
       startX: event.clientX,
+      startY: event.clientY,
+      pendingAxis: touch,
       radius: control.clientWidth / 2,
       pull: 0,
       speed: 0
@@ -89,6 +95,12 @@ function setupSlider(field, slider) {
   control.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
     const dx = event.clientX - drag.startX;
+    // A fast vertical swipe can cross the neutral zone before the browser cancels it.
+    if (drag.pendingAxis) {
+      const dy = event.clientY - drag.startY;
+      if (Math.abs(dy) >= Math.abs(dx)) return;
+      if (Math.abs(dx) > neutral) drag.pendingAxis = false;
+    }
     const pull = Math.max(-1, Math.min(1, dx / drag.radius));
     if (drag.pull === pull) return;
     drag.pull = pull;
@@ -118,11 +130,12 @@ function setupSlider(field, slider) {
       if (event.pointerId === drag?.id) stop();
     });
   }
-  // Native range input keeps keyboard and assistive technology controls available.
+  // Native changes still adjust by one step, regardless of the size of the range.
   slider.addEventListener('input', event => {
     event.stopPropagation();
-    const direction = Math.sign(slider.valueAsNumber);
-    slider.value = 0;
+    const start = startingValue();
+    const direction = Math.sign(slider.valueAsNumber - start);
+    slider.value = start;
     if (direction && !drag) adjust(direction);
   });
   slider.addEventListener('blur', stop);
@@ -133,6 +146,14 @@ function setupSlider(field, slider) {
     offset = 0;
     track.style.removeProperty('--tick-offset');
   });
+
+  // Expose the actual value to screen readers and leave room for the next increase.
+  return function syncSlider(valueText) {
+    const value = startingValue();
+    slider.max = Math.max(100, value + 1);
+    slider.value = value;
+    slider.setAttribute('aria-valuetext', valueText);
+  };
 }
 
 function setupTimingSlider(control) {

@@ -62,23 +62,26 @@ svg { stroke: currentColor; stroke-width: 1.4; fill: none; stroke-linecap: round
   border-bottom: 1px solid var(--rule);
   font-size: .875rem;
 }
-h1, #about h2 { font-weight: 550; line-height: 1.06; letter-spacing: -.06em; text-wrap: balance; }
 h1 {
   flex-basis: 100%;
   font-size: clamp(1.875rem, min(9.6vw, 2rem + 2.4vw), 4.75rem);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -.06em;
+  text-wrap: balance;
 }
-.app-header a, .app-header button, footer a { gap: .375em; color: var(--muted); }
+.app-header a, .app-header button { gap: .375em; color: var(--muted); }
 .app-header .byline { gap: .25em; }
 .header-actions { display: flex; gap: clamp(12px, 4vw, 32px); margin-inline-start: auto; }
 .header-actions svg { width: 1.25em; height: 1.25em; flex: none; stroke-width: 1.65; }
 
 /* The form follows reading order on phones and tablets. */
-.workspace, #about {
+.workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
+  padding-block: clamp(24px, 3.25svh, 30px) 24px;
 }
-.workspace { padding-block: clamp(24px, 3.25svh, 30px) clamp(56px, 8vw, 112px); }
 .workspace h2 {
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
@@ -97,6 +100,8 @@ h1 {
 }
 #plan-title { display: none; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem var(--field-gap, 6%); }
+/* Stack the rulers when larger text leaves too little room for a value and its unit. */
+.controls .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
 /* Give long rupiah inputs their own line when two legible values no longer fit. */
 .amounts { display: flex; flex-wrap: wrap; gap: var(--row-gap) var(--field-gap); margin-bottom: var(--row-gap); }
 .amounts .parameter { flex: 1 1 max((100% - var(--field-gap)) / 2, 2rem + var(--digits, 10) * .5rem); }
@@ -123,9 +128,10 @@ h1 {
   max-width: 100%;
   line-height: 1.25;
   font-size: 2.2rem;
-  font-size: clamp(1rem, (100cqi - 2rem) * 1.83 / var(--digits, 1), 2.25rem);
+  font-size: clamp(1rem, (100cqi - var(--unit-space, 2rem)) * 1.83 / var(--digits, 1), 2.25rem);
   letter-spacing: -.045em;
 }
+.number:has(#term) { --unit-space: 4rem; }
 .amounts .number { text-align: start; }
 .number span, #future-value, dd, .comparison td { overflow-wrap: anywhere; text-wrap: balance; }
 .number input {
@@ -151,7 +157,7 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
   grid-template: 44px / minmax(0, 1fr);
   margin-top: clamp(4px, 1svh - 3px, 8px);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -264,8 +270,7 @@ input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance:
 [role="alert"] { color: var(--danger); font-size: .94rem; margin-top: .75rem; }
 
 /* Balance and its two components */
-.overview { text-align: center; }
-#result { container-type: inline-size; }
+.overview { container-type: inline-size; text-align: center; }
 #future-value {
   display: block;
   align-content: center;
@@ -336,7 +341,7 @@ dd { margin-top: .2rem; font-size: clamp(.875rem, 4cqi, 1.06rem); letter-spacing
   min-height: 44px;
   height: 100%;
   padding-inline: .25rem;
-  font-size: .92rem;
+  font-size: min(.92rem, 7.5cqi);
   line-height: 1.18;
   color: var(--muted);
   border-radius: 2rem;
@@ -348,7 +353,7 @@ dd { margin-top: .2rem; font-size: clamp(.875rem, 4cqi, 1.06rem); letter-spacing
 #schedule input {
   display: block;
   width: 100%;
-  height: 44px;
+  height: max(44px, 1.6em);
   font-size: 1.08rem;
   color: var(--ink);
   border-bottom: 1px solid var(--muted-50);
@@ -365,10 +370,11 @@ dd { margin-top: .2rem; font-size: clamp(.875rem, 4cqi, 1.06rem); letter-spacing
 #schedule button { font-size: .92rem; color: var(--muted); }
 #add-date-hint { font-size: .875rem; line-height: 1.45; color: var(--muted); }
 #add-date[hidden] + #add-date-hint { display: none; }
-.date-row { display: flex; gap: 1rem; align-items: end; margin-top: 1rem; }
-.date-row label { flex: 1; }
+.date-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-top: 1rem; }
+.date-row label { flex: 1 1 10rem; }
+.date-row button { margin-inline-start: auto; }
 
-/* Comparison, About and navigation */
+/* Comparison tables */
 table { width: 100%; border-collapse: collapse; text-align: right; font-size: .94rem; }
 .comparison { margin-top: clamp(32px, 4.5svh, 48px); table-layout: fixed; color: var(--muted); }
 th, td { font-weight: 400; padding: .65rem 0 .65rem .45rem; overflow-wrap: anywhere; }
@@ -377,30 +383,64 @@ th:first-child { text-align: left; padding-left: 0; }
 .comparison th:first-child { width: 25%; }
 tbody tr { border-top: 1px solid var(--rule); }
 tr[aria-current="true"] > * { color: var(--ink); font-weight: 600; }
-#about {
-  border-block: 1px solid var(--rule);
-  padding-block: clamp(56px, 8vw, 112px);
-  row-gap: 48px;
+
+/* Help stays above the calculator and scrolls independently on short screens. */
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  --safe-side: max(env(safe-area-inset-left), env(safe-area-inset-right));
+  inset: env(safe-area-inset-top) var(--safe-side) env(safe-area-inset-bottom);
+  width: min(440px, 100% - 2 * var(--safe-side) - 32px);
+  max-width: 100%;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 72px #0004;
+  font-size: .9375rem;
+  line-height: 1.55;
 }
-#about h2 { font-size: clamp(2rem, 5vw, 4rem); }
-#about p { max-width: 55ch; margin-top: 1rem; color: var(--muted); font-size: 1.06rem; text-wrap: pretty; }
+dialog::backdrop {
+  background: #0006;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+dialog form { padding: clamp(20px, 5vw, 32px); }
+dialog header { display: flex; align-items: center; justify-content: space-between; }
+dialog h2 { font-size: 1.375rem; font-weight: 550; letter-spacing: -.04em; line-height: 1.25; }
+dialog .close { width: 44px; border-radius: 50%; color: var(--muted); background: var(--selected); }
+dialog p, dialog li { margin-block: 14px; color: var(--muted); }
+dialog ol { padding-left: 20px; margin-block: 14px; }
+dialog strong, dialog h3 { color: var(--ink); font-weight: 600; }
+dialog h3 { font-size: 1rem; }
+dialog table { margin-bottom: 14px; font-size: .875rem; }
 details { border-block: 1px solid var(--rule); }
-details:first-of-type { margin-top: 2rem; }
 details + details { border-top: 0; }
-summary { display: flex; align-items: center; justify-content: space-between; gap: .85em; padding: .92rem 0; list-style: none; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: .85em; min-height: 44px; padding: .7rem 0; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; flex: none; width: .48rem; height: .48rem; margin: 0 .4rem; border: solid var(--muted); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 details[open] summary::after { transform: rotate(225deg); }
-#about details p { font-size: .95rem; margin: 0 0 1.25rem; }
-.example h3 { font-size: clamp(1.5rem, 2.25vw, 2.2rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; }
-.example table { margin-top: 1.5rem; }
-.example th, .example td { padding-block: .95rem; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 24px; font-size: .875rem; }
-footer span { font-size: 1.2em; }
+details p { margin-top: 0; }
+dialog .got-it {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .875rem;
+  font-weight: 600;
+}
 
 @media (hover: hover) {
   .parameter label:hover .number:not(:focus-within) { box-shadow: 0 1px var(--muted); }
-  .app-header a:hover, .app-header button:hover, footer a:hover, #schedule button:hover, summary:hover { color: var(--accent); }
+  .app-header a:hover, .app-header button:hover, #schedule button:hover, summary:hover { color: var(--accent); }
+  dialog .close:hover { color: var(--ink); }
+  dialog .got-it:hover { background: var(--accent); }
   .choices label:hover span { color: var(--ink); }
   .adjuster:hover .ruler { opacity: 1; }
   .adjuster:hover .track:not(.held) .thumb { --tint: color-mix(in srgb, var(--handle), var(--ink) 7%); }
@@ -415,11 +455,9 @@ footer span { font-size: 1.2em; }
   }
   .byline { justify-self: start; }
   .header-actions { grid-column: 2; grid-row: 1 / 3; }
-  .workspace, #about {
+  .workspace {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(40px, 6vw, 110px);
-  }
-  .workspace {
     padding-top: clamp(36px, 6svh, 72px);
     grid-template-areas:
       "plan results"
@@ -434,6 +472,27 @@ footer span { font-size: 1.2em; }
   .timing { margin-top: clamp(1.6rem, 5svh, 3rem); }
   .comparison { grid-area: comparison; margin-top: clamp(16px, 2.5svh, 24px); }
 }
+
+/* Only short desktop windows tighten spacing. Fullscreen keeps the spacious layout. */
+@media (min-width: 960px) and (height < 840px) and (not (display-mode: fullscreen)) {
+  :root { --height-adjustment: calc((840px - 100svh) / 10); }
+  h1 { font-size: clamp(2.75rem, 2rem + 2.4vw, 4.75rem - 1.5 * var(--height-adjustment)); }
+  .app-header {
+    padding-top: clamp(12px, 5svh - var(--height-adjustment), 64px);
+    padding-bottom: max(8px, 20px - var(--height-adjustment) / 2);
+  }
+  .workspace { padding-top: clamp(14px, 6svh - 1.25 * var(--height-adjustment), 72px); }
+  .bar { margin-top: clamp(12px, 4svh - var(--height-adjustment) * .75, 2.25rem); }
+  .timing { margin-top: clamp(12px, 5svh - var(--height-adjustment), 3rem); }
+  .comparison { margin-top: clamp(12px, 2.5svh, 24px); }
+  .comparison th, .comparison td { padding-block: clamp(5px, 5svh - 25px, .65rem); }
+
+  @media (max-height: 650px) {
+    .app-header { display: flex; column-gap: 18px; }
+    h1 { flex-basis: auto; }
+    .workspace { padding-top: clamp(14px, 50svh - 280px, 36px); }
+  }
+}
 @media (max-width: 28rem) {
   .controls { --field-gap: 5%; }
   .parameter label, .unit { font-size: .88rem; }
@@ -444,11 +503,14 @@ footer span { font-size: 1.2em; }
 }
 @media (max-width: 24rem) {
   .parameter label { font-size: .81rem; }
-  .choices label span, footer { font-size: .8rem; }
+  .choices label span { font-size: min(.8rem, 7.5cqi); }
   #schedule .grid { grid-template-columns: minmax(0, 1fr); }
   .comparison { font-size: .75rem; letter-spacing: -.02em; }
   .comparison thead th { font-size: .73rem; }
   .comparison th + th, .comparison td { padding-left: .25rem; }
+}
+@container (width < 18rem) {
+  #schedule .grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
