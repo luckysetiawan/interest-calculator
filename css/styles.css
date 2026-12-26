@@ -493,6 +493,45 @@ dialog .got-it {
     .workspace { padding-top: clamp(14px, 50svh - 280px, 36px); }
   }
 }
+
+/* Keep the savings plan and future value together on rotated phones. */
+@media (orientation: landscape) and (min-width: 640px) and (width < 960px) and (max-height: 600px) {
+  .app-header { padding-block: clamp(4px, 2svh, 12px); column-gap: 16px; }
+  h1 { flex-basis: auto; font-size: clamp(1.75rem, 4vw, 2.25rem); }
+  .header-actions { gap: clamp(12px, 2.5vw, 24px); }
+  .workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "plan results"
+      "comparison comparison";
+    gap: 32px clamp(16px, 3vw, 28px);
+    padding-top: clamp(12px, 3.25svh, 18px);
+  }
+  .controls { grid-area: plan; margin-top: 0; --row-gap: 10px; }
+  #plan-title { display: block; margin-bottom: 10px; }
+  .parameter label { font-size: .875rem; }
+  /* Align paired values even when one label wraps to a second line. */
+  .amounts label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .controls .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+  .controls .grid .parameter { display: flex; flex-direction: column; }
+  .controls .grid label { flex: 1; }
+  .overview { grid-area: results; }
+  #future-value { margin-block: 4px; }
+  .timing, .bar { margin-top: 12px; }
+  @container (width < 19rem) {
+    .choices label span { font-size: .8125rem; }
+  }
+  #slider-tip, .privacy, #timing-hint { margin-top: 6px; font-size: .8125rem; }
+  .comparison { grid-area: comparison; margin-top: 0; }
+  .comparison th, .comparison td { padding-block: 5px; }
+}
+
 @media (max-width: 28rem) {
   .controls { --field-gap: 5%; }
   .parameter label, .unit { font-size: .88rem; }
